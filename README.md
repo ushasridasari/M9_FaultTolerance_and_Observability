@@ -11,32 +11,51 @@ The code uses only the Python standard library, so there is nothing to install.
 | `checkout_service.py` | Checkout service on port 8000. It calls the payment service with a 2 second timeout. |
 | `payment_service.py` | Payment service on port 8001. `POST /admin/delay` adds or removes an artificial delay. |
 | `observability.py` | JSON logger and metrics counters that both services import. |
-| `demo.sh` | Sends traffic in three phases: normal, failure, and recovery. |
+| `demo.sh` | Sends traffic in three phases: normal, failure, and recovery. The services must already be running. |
+| `capture.sh` | Starts both services, runs `demo.sh`, traces one good and one failed order, and saves the output to `evidence/`. |
 | `trace.py` | Prints every log line for one trace ID from both log files, sorted by time. |
 | `evidence/` | Raw output and full logs from the run shown below. |
 | `screenshots/` | Terminal screenshots of the same run. |
 
 ## Architecture
 
-```
-   client (curl / demo.sh)
-          |
-          |  POST /checkout
-          v
- +----------------------+   POST /pay, X-Trace-Id: <id>   +----------------------+
- |  Checkout service    | ------------------------------> |  Payment service     |
- |  port 8000           |      timeout = 2 seconds        |  port 8001           |
- |  GET /metrics        | <------------------------------ |  GET /metrics        |
- |  GET /health         |   200 approved, or no reply     |  POST /admin/delay   |
- +----------------------+                                 +----------------------+
-          |                                                        |
-          v                                                        v
-   logs/checkout.log                                       logs/payment.log
-          \                                                       /
-           +------------- python3 trace.py <trace_id> -----------+
+```mermaid
+flowchart LR
+    client["Client<br/>curl or demo.sh"]
+    checkout["Checkout service<br/>port 8000<br/>POST /checkout<br/>GET /metrics, GET /health"]
+    payment["Payment service<br/>port 8001<br/>POST /pay<br/>GET /metrics<br/>POST /admin/delay"]
+    clog[("logs/checkout.log")]
+    plog[("logs/payment.log")]
+    trace["trace.py<br/>joins both logs by trace ID"]
+
+    client -- "POST /checkout" --> checkout
+    checkout -- "POST /pay<br/>X-Trace-Id header<br/>2 second timeout" --> payment
+    payment -- "200 approved" --> checkout
+    checkout -- "200 success or 504 timeout" --> client
+    checkout -. "JSON log lines" .-> clog
+    payment -. "JSON log lines" .-> plog
+    clog --> trace
+    plog --> trace
 ```
 
-The checkout service creates a UUID trace ID for each order, or reuses one the client sends. It logs the ID and forwards it in the `X-Trace-Id` header. The payment service logs the same ID on every line it writes for that request.
+The checkout service creates a UUID trace ID for each order, or reuses one the client sends. It logs the ID and forwards it in the `X-Trace-Id` header. The payment service logs the same ID on every line it writes for that request. Each service counts its own requests, failures, and latency and reports them at `GET /metrics`.
+
+The second diagram shows one order during the failure test, when the payment service sleeps 3 seconds and the checkout timeout is 2 seconds.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant K as Checkout service
+    participant P as Payment service
+    C->>K: POST /checkout
+    Note over K: create trace ID, log request_received
+    K->>P: POST /pay with X-Trace-Id
+    Note over P: log request_received, sleep 3 seconds
+    Note over K: 2 seconds pass, log payment_timeout ERROR
+    K-->>C: 504 payment service timed out
+    Note over P: log request_completed, approve payment
+    P--xK: response not delivered, connection closed
+```
 
 ## Running the services
 
@@ -70,10 +89,10 @@ curl -s http://127.0.0.1:8000/metrics
 curl -s http://127.0.0.1:8001/metrics
 ```
 
-Run the full failure and recovery test:
+Run the full failure and recovery test and save the results to `evidence/`:
 
 ```bash
-./demo.sh
+./capture.sh
 ```
 
 Follow one request across both services:
@@ -82,7 +101,7 @@ Follow one request across both services:
 python3 trace.py <trace_id>
 ```
 
-Create the `logs` folder with `mkdir -p logs` before the first run. The settings below can be changed with environment variables.
+Create the `logs` folder with `mkdir -p logs` before the first run. Environment variables control the settings below.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -98,7 +117,7 @@ Create the `logs` folder with `mkdir -p logs` before the first run. The settings
 
 **Success and failure counts.** `/metrics` reports `requests_success`, `requests_failure`, `requests_timeout`, and `error_rate_total`.
 
-**Recent window.** `/metrics` also reports `recent_error_rate` and `recent_latency_ms_avg` over the last 10 requests. The totals never go back to zero, so the recent numbers show recovery faster.
+**Recent window.** `/metrics` also reports `recent_error_rate` and `recent_latency_ms_avg` over the last 10 requests. The totals count every request since the service started. The recent numbers return to normal 10 requests after a failure ends.
 
 ## Results
 
@@ -144,7 +163,7 @@ The checkout service returned HTTP 504 after 2.0 seconds for all 5 orders:
 {"status": "failed", "error": "payment service timed out", "trace_id": "24cab1b5-7a2d-4c48-b770-7d11049128c4"}  http=504 time=2.004850s
 ```
 
-The checkout service kept running. Its health check answered right after the five timeouts, and it served 10 more orders in phase 3:
+The checkout service kept running. Its health check answered right after the 5 timeouts, and it served 10 more orders in phase 3:
 
 ```
 --- checkout /health after the timeouts
@@ -192,7 +211,7 @@ The trace shows the order of events:
 3. The checkout service gave up 2 seconds after it sent the request.
 4. One second later, the payment service finished and approved payment `pay_b1c3edb7`. The checkout service had already closed the connection, so the approval never reached it.
 
-Step 4 is a real bug that only the trace exposes. The customer saw "failed", but the payment service approved the charge. A retry would charge the customer twice. A fix would send an idempotency key with each payment, so that the payment service returns the first result for a repeated order instead of charging again. The checkout service could also check payment status by order ID after a timeout.
+Step 4 is a bug that only the trace exposes. The customer saw "failed", but the payment service approved the charge. If the customer retries, the payment service charges them twice. One fix is to send an idempotency key with each payment. The payment service then returns the first result for a repeated order and does not charge again. A second fix is for the checkout service to look up the payment status by order ID after a timeout.
 
 ### 4. Recovery
 
@@ -211,7 +230,7 @@ All 10 returned HTTP 200 in 2 to 4 ms each, measured by curl:
 
 Checkout metrics in each phase:
 
-| Metric | After phase 1 | After phase 2 (delay) | After phase 3 (recovered) |
+| Metric | After phase 1, normal | After phase 2, delay | After phase 3, recovered |
 | --- | --- | --- | --- |
 | requests_total | 5 | 10 | 20 |
 | requests_failure | 0 | 5 | 5 |
@@ -225,7 +244,7 @@ The total error rate fell from 0.5 to 0.25 and keeps falling with each successfu
 
 How do logs, traces, and metrics help diagnose failures in a distributed system?
 
-Metrics showed that something was wrong. The checkout error rate rose to 0.5 and the 95th percentile latency jumped to 2002 ms, the same value as the timeout. The checkout logs named the failure: each failed order has a `payment_timeout` ERROR line with its order ID. The trace ID connected that line to the payment log, which showed that the payment service received the request on time and then slept for 3 seconds. The trace also showed that the payment service approved a charge after the checkout service had given up, a double-charge risk that neither service's metrics revealed.
+Metrics showed that something was wrong. The checkout error rate rose to 0.5 and the 95th percentile latency jumped to 2002 ms, the same value as the timeout. The checkout logs named the failure. Each failed order has a `payment_timeout` ERROR line with its order ID. The trace ID connected that line to the payment log, which showed that the payment service received the request on time and then slept for 3 seconds. The trace also showed that the payment service approved a charge after the checkout service had given up. Neither service's metrics showed this double-charge risk.
 
 ## Stopping the services
 

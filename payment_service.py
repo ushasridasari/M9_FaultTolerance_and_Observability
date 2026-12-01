@@ -39,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self.wfile.write(data)
         except (BrokenPipeError, ConnectionResetError):
-            # The caller gave up (timeout) and closed the socket.
+            # The caller timed out and closed the socket.
             log(SERVICE, "response_not_delivered", trace_id=trace_id,
                 reason="client closed connection")
 
