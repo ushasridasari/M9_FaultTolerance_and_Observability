@@ -19,7 +19,32 @@ The code uses only the Python standard library, so there is nothing to install.
 
 ## Architecture
 
-![Architecture diagram](screenshots/architecture.png)
+```
+                                                  [2] charge request
+             [1] places                           with trace ID,
+             an order                             waits 2 seconds
+┌──────────┐                 ┌──────────────────┐                 ┌──────────────────┐
+│ Customer │ ──────────────▶ │ Checkout service │ ──────────────▶ │ Payment service  │
+│          │                 │ port 8000        │                 │ port 8001        │
+│          │                 │ makes trace ID   │                 │ charges the card │
+│          │ ◀────────────── │ GET /metrics     │ ◀────────────── │ GET /metrics     │
+└──────────┘                 └────────┬─────────┘                 └────────┬─────────┘
+             [4] confirmed            │           [3] payment              │
+             or timeout               │ writes    approved                 │ writes
+                                      ▼                                    ▼
+                             ┌──────────────────┐                 ┌──────────────────┐
+                             │ checkout.log     │                 │ payment.log      │
+                             │ JSON lines       │                 │ JSON lines       │
+                             └────────┬─────────┘                 └────────┬─────────┘
+                                      │                                    │
+                                      └────────────────┐    ┌──────────────┘
+                                                       ▼    ▼
+                                              ┌──────────────────────┐
+                                              │ trace.py             │
+                                              │ follows one order by │
+                                              │ its trace ID         │
+                                              └──────────────────────┘
+```
 
 When a customer places an order, the checkout service gives it a trace ID. The checkout service sends that ID to the payment service with the charge request. Both services write the ID on every log line, so `trace.py` can find one order in both logs. If the payment service takes longer than 2 seconds, the checkout service stops waiting and tells the customer the payment timed out.
 
