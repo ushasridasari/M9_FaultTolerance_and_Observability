@@ -20,42 +20,22 @@ The code uses only the Python standard library, so there is nothing to install.
 ## Architecture
 
 ```mermaid
-flowchart LR
-    client["Client<br/>curl or demo.sh"]
-    checkout["Checkout service<br/>port 8000<br/>POST /checkout<br/>GET /metrics, GET /health"]
-    payment["Payment service<br/>port 8001<br/>POST /pay<br/>GET /metrics<br/>POST /admin/delay"]
-    clog[("logs/checkout.log")]
-    plog[("logs/payment.log")]
-    trace["trace.py<br/>joins both logs by trace ID"]
+flowchart TD
+    customer(["Customer"])
+    checkout["Checkout service<br/>port 8000"]
+    payment["Payment service<br/>port 8001"]
+    clog[("Checkout log")]
+    plog[("Payment log")]
 
-    client -- "POST /checkout" --> checkout
-    checkout -- "POST /pay<br/>X-Trace-Id header<br/>2 second timeout" --> payment
-    payment -- "200 approved" --> checkout
-    checkout -- "200 success or 504 timeout" --> client
-    checkout -. "JSON log lines" .-> clog
-    payment -. "JSON log lines" .-> plog
-    clog --> trace
-    plog --> trace
+    customer -- "Step 1<br/>places an order" --> checkout
+    checkout -- "Step 2<br/>asks to charge the card,<br/>waits up to 2 seconds" --> payment
+    payment -- "Step 3<br/>payment approved" --> checkout
+    checkout -- "Step 4<br/>order confirmed<br/>or timeout error" --> customer
+    checkout -. "logs each step<br/>with the trace ID" .-> clog
+    payment -. "logs each step<br/>with the same trace ID" .-> plog
 ```
 
-The checkout service creates a UUID trace ID for each order, or reuses one the client sends. It logs the ID and forwards it in the `X-Trace-Id` header. The payment service logs the same ID on every line it writes for that request. Each service counts its own requests, failures, and latency and reports them at `GET /metrics`.
-
-The second diagram shows one order during the failure test, when the payment service sleeps 3 seconds and the checkout timeout is 2 seconds.
-
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant K as Checkout service
-    participant P as Payment service
-    C->>K: POST /checkout
-    Note over K: create trace ID, log request_received
-    K->>P: POST /pay with X-Trace-Id
-    Note over P: log request_received, sleep 3 seconds
-    Note over K: 2 seconds pass, log payment_timeout ERROR
-    K-->>C: 504 payment service timed out
-    Note over P: log request_completed, approve payment
-    P--xK: response not delivered, connection closed
-```
+When a customer places an order, the checkout service gives it a trace ID. The checkout service sends that ID to the payment service with the charge request. Both services write the ID on every log line, so `trace.py` can find one order in both logs. If the payment service takes longer than 2 seconds, the checkout service stops waiting and tells the customer the payment timed out.
 
 ## Running the services
 
