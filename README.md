@@ -50,7 +50,23 @@ When a customer places an order, the checkout service gives it a trace ID. The c
 
 ## Running the services
 
-You need Python 3.8 or newer and `curl`.
+You need Python 3.8 or newer and `curl`. Run every command from the project folder.
+
+### Option 1: run the whole test with one command
+
+`capture.sh` starts both services, runs the normal, failure, and recovery phases, traces one successful order and one failed order, saves the results to `evidence/`, and stops the services. It takes about 15 seconds.
+
+```bash
+./capture.sh
+```
+
+### Option 2: run each service by hand
+
+Create the folder for the log files:
+
+```bash
+mkdir -p logs
+```
 
 Start the payment service in the first terminal:
 
@@ -80,19 +96,21 @@ curl -s http://127.0.0.1:8000/metrics
 curl -s http://127.0.0.1:8001/metrics
 ```
 
-Run the full failure and recovery test and save the results to `evidence/`:
+Run the three test phases against the running services:
 
 ```bash
-./capture.sh
+./demo.sh
 ```
 
-Follow one request across both services:
+Follow one request across both services, using a trace ID from the output:
 
 ```bash
 python3 trace.py <trace_id>
 ```
 
-Create the `logs` folder with `mkdir -p logs` before the first run. Environment variables control the settings below.
+Stop both services with Ctrl+C before you run `capture.sh`, because it starts its own copies on the same ports.
+
+Environment variables control the settings below.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -235,7 +253,7 @@ The total error rate fell from 0.5 to 0.25 and keeps falling with each successfu
 
 How do logs, traces, and metrics help diagnose failures in a distributed system?
 
-Metrics showed that something was wrong. The checkout error rate rose to 0.5 and the 95th percentile latency jumped to 2002 ms, the same value as the timeout. The checkout logs named the failure. Each failed order has a `payment_timeout` ERROR line with its order ID. The trace ID connected that line to the payment log, which showed that the payment service received the request on time and then slept for 3 seconds. The trace also showed that the payment service approved a charge after the checkout service had given up. Neither service's metrics showed this double-charge risk.
+Metrics showed that something was wrong, because the checkout error rate rose to 0.5 and the 95th percentile latency rose to 2002 ms, the same value as the timeout. The checkout logs named the failure with a `payment_timeout` ERROR line for each failed order. The trace ID connected each of those lines to the payment log, which showed that the payment service received the request on time and then slept for 3 seconds. The same trace showed that the payment service approved the charge after the checkout service had given up. Neither service's metrics revealed this double-charge risk, so the trace found a bug that the counts and latency numbers hid.
 
 ## Stopping the services
 
