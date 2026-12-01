@@ -19,21 +19,7 @@ The code uses only the Python standard library, so there is nothing to install.
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    customer(["Customer"])
-    checkout["Checkout service<br/>port 8000"]
-    payment["Payment service<br/>port 8001"]
-    clog[("Checkout log")]
-    plog[("Payment log")]
-
-    customer -- "Step 1<br/>places an order" --> checkout
-    checkout -- "Step 2<br/>asks to charge the card,<br/>waits up to 2 seconds" --> payment
-    payment -- "Step 3<br/>payment approved" --> checkout
-    checkout -- "Step 4<br/>order confirmed<br/>or timeout error" --> customer
-    checkout -. "logs each step<br/>with the trace ID" .-> clog
-    payment -. "logs each step<br/>with the same trace ID" .-> plog
-```
+![Architecture diagram](screenshots/architecture.png)
 
 When a customer places an order, the checkout service gives it a trace ID. The checkout service sends that ID to the payment service with the charge request. Both services write the ID on every log line, so `trace.py` can find one order in both logs. If the payment service takes longer than 2 seconds, the checkout service stops waiting and tells the customer the payment timed out.
 
