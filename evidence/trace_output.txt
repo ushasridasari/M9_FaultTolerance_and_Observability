@@ -1,0 +1,24 @@
+$ python3 trace.py 3a202590-43fe-4a72-bfa8-1066c9922fde   # successful request
+00:45:39.661  checkout  request_received        {"path": "/checkout", "order_id": "ok-1"}
+00:45:39.661  checkout  payment_call_started    {"timeout_seconds": 2.0}
+00:45:39.684  payment   request_received        {"path": "/pay", "order_id": "ok-1", "amount": 19.99}
+00:45:39.684  payment   request_completed       {"status": 200, "payment_id": "pay_0b976af0", "latency_ms": 0.1}
+00:45:39.684  checkout  request_completed       {"status": 200, "payment_id": "pay_0b976af0", "latency_ms": 23.1}
+5 log lines for trace 3a202590-43fe-4a72-bfa8-1066c9922fde
+
+$ python3 trace.py 015453f8-5591-4f59-a435-19e5db4b3653   # timed-out request
+00:45:39.769  checkout  request_received        {"path": "/checkout", "order_id": "slow-1"}
+00:45:39.769  checkout  payment_call_started    {"timeout_seconds": 2.0}
+00:45:39.770  payment   request_received        {"path": "/pay", "order_id": "slow-1", "amount": 19.99}
+00:45:39.770  payment   injected_delay          {"delay_seconds": 3.0}
+00:45:41.771  checkout  payment_timeout         {"level": "ERROR", "order_id": "slow-1", "timeout_seconds": 2.0, "latency_ms": 2002.0}
+00:45:42.775  payment   request_completed       {"status": 200, "payment_id": "pay_b1c3edb7", "latency_ms": 3005.2}
+00:45:42.776  payment   response_not_delivered  {"reason": "client closed connection"}
+7 log lines for trace 015453f8-5591-4f59-a435-19e5db4b3653
+
+$ grep ERROR logs/checkout.log
+{"ts": "2026-12-01T00:45:41.771+00:00", "service": "checkout", "event": "payment_timeout", "level": "ERROR", "trace_id": "015453f8-5591-4f59-a435-19e5db4b3653", "order_id": "slow-1", "timeout_seconds": 2.0, "latency_ms": 2002.0}
+{"ts": "2026-12-01T00:45:43.804+00:00", "service": "checkout", "event": "payment_timeout", "level": "ERROR", "trace_id": "f734cd65-4f92-4090-bcaa-67246b1cfd11", "order_id": "slow-2", "timeout_seconds": 2.0, "latency_ms": 2002.4}
+{"ts": "2026-12-01T00:45:45.838+00:00", "service": "checkout", "event": "payment_timeout", "level": "ERROR", "trace_id": "6371ca58-a261-487c-b40d-961bcedf4981", "order_id": "slow-3", "timeout_seconds": 2.0, "latency_ms": 2002.2}
+{"ts": "2026-12-01T00:45:47.882+00:00", "service": "checkout", "event": "payment_timeout", "level": "ERROR", "trace_id": "735f0c47-3cd0-4995-bef9-bf94ed5124a5", "order_id": "slow-4", "timeout_seconds": 2.0, "latency_ms": 2002.3}
+{"ts": "2026-12-01T00:45:49.909+00:00", "service": "checkout", "event": "payment_timeout", "level": "ERROR", "trace_id": "24cab1b5-7a2d-4c48-b770-7d11049128c4", "order_id": "slow-5", "timeout_seconds": 2.0, "latency_ms": 2002.2}

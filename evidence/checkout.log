@@ -1,0 +1,61 @@
+{"ts": "2026-12-01T00:45:38.870+00:00", "service": "checkout", "event": "service_started", "port": 8000, "payment_url": "http://127.0.0.1:8001/pay", "payment_timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:39.661+00:00", "service": "checkout", "event": "request_received", "trace_id": "3a202590-43fe-4a72-bfa8-1066c9922fde", "path": "/checkout", "order_id": "ok-1"}
+{"ts": "2026-12-01T00:45:39.661+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "3a202590-43fe-4a72-bfa8-1066c9922fde", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:39.684+00:00", "service": "checkout", "event": "request_completed", "trace_id": "3a202590-43fe-4a72-bfa8-1066c9922fde", "status": 200, "payment_id": "pay_0b976af0", "latency_ms": 23.1}
+{"ts": "2026-12-01T00:45:39.695+00:00", "service": "checkout", "event": "request_received", "trace_id": "b8847410-cc26-4f9d-b8a3-cea32819ee98", "path": "/checkout", "order_id": "ok-2"}
+{"ts": "2026-12-01T00:45:39.695+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "b8847410-cc26-4f9d-b8a3-cea32819ee98", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:39.696+00:00", "service": "checkout", "event": "request_completed", "trace_id": "b8847410-cc26-4f9d-b8a3-cea32819ee98", "status": 200, "payment_id": "pay_db66647e", "latency_ms": 0.8}
+{"ts": "2026-12-01T00:45:39.705+00:00", "service": "checkout", "event": "request_received", "trace_id": "0c68d5e5-0b61-421c-ad7c-ef46236be894", "path": "/checkout", "order_id": "ok-3"}
+{"ts": "2026-12-01T00:45:39.705+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "0c68d5e5-0b61-421c-ad7c-ef46236be894", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:39.706+00:00", "service": "checkout", "event": "request_completed", "trace_id": "0c68d5e5-0b61-421c-ad7c-ef46236be894", "status": 200, "payment_id": "pay_0e459d38", "latency_ms": 0.7}
+{"ts": "2026-12-01T00:45:39.715+00:00", "service": "checkout", "event": "request_received", "trace_id": "bfc5f4ee-e720-4b87-ba98-de145081ebe6", "path": "/checkout", "order_id": "ok-4"}
+{"ts": "2026-12-01T00:45:39.715+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "bfc5f4ee-e720-4b87-ba98-de145081ebe6", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:39.716+00:00", "service": "checkout", "event": "request_completed", "trace_id": "bfc5f4ee-e720-4b87-ba98-de145081ebe6", "status": 200, "payment_id": "pay_dedbf9c9", "latency_ms": 0.8}
+{"ts": "2026-12-01T00:45:39.726+00:00", "service": "checkout", "event": "request_received", "trace_id": "9d0b7326-b645-4a4b-ad75-7cc311fb351a", "path": "/checkout", "order_id": "ok-5"}
+{"ts": "2026-12-01T00:45:39.726+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "9d0b7326-b645-4a4b-ad75-7cc311fb351a", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:39.727+00:00", "service": "checkout", "event": "request_completed", "trace_id": "9d0b7326-b645-4a4b-ad75-7cc311fb351a", "status": 200, "payment_id": "pay_6e92bbe3", "latency_ms": 1.0}
+{"ts": "2026-12-01T00:45:39.769+00:00", "service": "checkout", "event": "request_received", "trace_id": "015453f8-5591-4f59-a435-19e5db4b3653", "path": "/checkout", "order_id": "slow-1"}
+{"ts": "2026-12-01T00:45:39.769+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "015453f8-5591-4f59-a435-19e5db4b3653", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:41.771+00:00", "service": "checkout", "event": "payment_timeout", "level": "ERROR", "trace_id": "015453f8-5591-4f59-a435-19e5db4b3653", "order_id": "slow-1", "timeout_seconds": 2.0, "latency_ms": 2002.0}
+{"ts": "2026-12-01T00:45:41.802+00:00", "service": "checkout", "event": "request_received", "trace_id": "f734cd65-4f92-4090-bcaa-67246b1cfd11", "path": "/checkout", "order_id": "slow-2"}
+{"ts": "2026-12-01T00:45:41.802+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "f734cd65-4f92-4090-bcaa-67246b1cfd11", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:43.804+00:00", "service": "checkout", "event": "payment_timeout", "level": "ERROR", "trace_id": "f734cd65-4f92-4090-bcaa-67246b1cfd11", "order_id": "slow-2", "timeout_seconds": 2.0, "latency_ms": 2002.4}
+{"ts": "2026-12-01T00:45:43.836+00:00", "service": "checkout", "event": "request_received", "trace_id": "6371ca58-a261-487c-b40d-961bcedf4981", "path": "/checkout", "order_id": "slow-3"}
+{"ts": "2026-12-01T00:45:43.836+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "6371ca58-a261-487c-b40d-961bcedf4981", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:45.838+00:00", "service": "checkout", "event": "payment_timeout", "level": "ERROR", "trace_id": "6371ca58-a261-487c-b40d-961bcedf4981", "order_id": "slow-3", "timeout_seconds": 2.0, "latency_ms": 2002.2}
+{"ts": "2026-12-01T00:45:45.880+00:00", "service": "checkout", "event": "request_received", "trace_id": "735f0c47-3cd0-4995-bef9-bf94ed5124a5", "path": "/checkout", "order_id": "slow-4"}
+{"ts": "2026-12-01T00:45:45.880+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "735f0c47-3cd0-4995-bef9-bf94ed5124a5", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:47.882+00:00", "service": "checkout", "event": "payment_timeout", "level": "ERROR", "trace_id": "735f0c47-3cd0-4995-bef9-bf94ed5124a5", "order_id": "slow-4", "timeout_seconds": 2.0, "latency_ms": 2002.3}
+{"ts": "2026-12-01T00:45:47.907+00:00", "service": "checkout", "event": "request_received", "trace_id": "24cab1b5-7a2d-4c48-b770-7d11049128c4", "path": "/checkout", "order_id": "slow-5"}
+{"ts": "2026-12-01T00:45:47.907+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "24cab1b5-7a2d-4c48-b770-7d11049128c4", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:49.909+00:00", "service": "checkout", "event": "payment_timeout", "level": "ERROR", "trace_id": "24cab1b5-7a2d-4c48-b770-7d11049128c4", "order_id": "slow-5", "timeout_seconds": 2.0, "latency_ms": 2002.2}
+{"ts": "2026-12-01T00:45:50.019+00:00", "service": "checkout", "event": "request_received", "trace_id": "ea70e414-687c-4888-af95-66ec8a8543de", "path": "/checkout", "order_id": "recovered-1"}
+{"ts": "2026-12-01T00:45:50.020+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "ea70e414-687c-4888-af95-66ec8a8543de", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:50.021+00:00", "service": "checkout", "event": "request_completed", "trace_id": "ea70e414-687c-4888-af95-66ec8a8543de", "status": 200, "payment_id": "pay_a6685cef", "latency_ms": 1.4}
+{"ts": "2026-12-01T00:45:50.034+00:00", "service": "checkout", "event": "request_received", "trace_id": "d9467fd7-16a0-4aa6-a459-14a9c1f05736", "path": "/checkout", "order_id": "recovered-2"}
+{"ts": "2026-12-01T00:45:50.034+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "d9467fd7-16a0-4aa6-a459-14a9c1f05736", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:50.035+00:00", "service": "checkout", "event": "request_completed", "trace_id": "d9467fd7-16a0-4aa6-a459-14a9c1f05736", "status": 200, "payment_id": "pay_38fe5817", "latency_ms": 1.3}
+{"ts": "2026-12-01T00:45:50.047+00:00", "service": "checkout", "event": "request_received", "trace_id": "1cccbf9f-4145-408a-994a-19b946dac601", "path": "/checkout", "order_id": "recovered-3"}
+{"ts": "2026-12-01T00:45:50.047+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "1cccbf9f-4145-408a-994a-19b946dac601", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:50.048+00:00", "service": "checkout", "event": "request_completed", "trace_id": "1cccbf9f-4145-408a-994a-19b946dac601", "status": 200, "payment_id": "pay_c22ce727", "latency_ms": 1.3}
+{"ts": "2026-12-01T00:45:50.059+00:00", "service": "checkout", "event": "request_received", "trace_id": "9d893c2a-a3e2-408f-ba60-7ac0250dfcd7", "path": "/checkout", "order_id": "recovered-4"}
+{"ts": "2026-12-01T00:45:50.059+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "9d893c2a-a3e2-408f-ba60-7ac0250dfcd7", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:50.060+00:00", "service": "checkout", "event": "request_completed", "trace_id": "9d893c2a-a3e2-408f-ba60-7ac0250dfcd7", "status": 200, "payment_id": "pay_231ff9f1", "latency_ms": 1.0}
+{"ts": "2026-12-01T00:45:50.069+00:00", "service": "checkout", "event": "request_received", "trace_id": "14664766-f013-46a7-9970-5e4f87984b91", "path": "/checkout", "order_id": "recovered-5"}
+{"ts": "2026-12-01T00:45:50.069+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "14664766-f013-46a7-9970-5e4f87984b91", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:50.070+00:00", "service": "checkout", "event": "request_completed", "trace_id": "14664766-f013-46a7-9970-5e4f87984b91", "status": 200, "payment_id": "pay_5b626c30", "latency_ms": 0.8}
+{"ts": "2026-12-01T00:45:50.080+00:00", "service": "checkout", "event": "request_received", "trace_id": "f855eb5d-efc6-4641-a45e-0f59072dd1d2", "path": "/checkout", "order_id": "recovered-6"}
+{"ts": "2026-12-01T00:45:50.080+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "f855eb5d-efc6-4641-a45e-0f59072dd1d2", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:50.081+00:00", "service": "checkout", "event": "request_completed", "trace_id": "f855eb5d-efc6-4641-a45e-0f59072dd1d2", "status": 200, "payment_id": "pay_277691eb", "latency_ms": 1.2}
+{"ts": "2026-12-01T00:45:50.091+00:00", "service": "checkout", "event": "request_received", "trace_id": "2bd09513-18a1-41e2-a680-82261550c029", "path": "/checkout", "order_id": "recovered-7"}
+{"ts": "2026-12-01T00:45:50.091+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "2bd09513-18a1-41e2-a680-82261550c029", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:50.092+00:00", "service": "checkout", "event": "request_completed", "trace_id": "2bd09513-18a1-41e2-a680-82261550c029", "status": 200, "payment_id": "pay_8d6d7cff", "latency_ms": 1.0}
+{"ts": "2026-12-01T00:45:50.101+00:00", "service": "checkout", "event": "request_received", "trace_id": "f7684978-4edd-4332-b552-629bc108492f", "path": "/checkout", "order_id": "recovered-8"}
+{"ts": "2026-12-01T00:45:50.101+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "f7684978-4edd-4332-b552-629bc108492f", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:50.102+00:00", "service": "checkout", "event": "request_completed", "trace_id": "f7684978-4edd-4332-b552-629bc108492f", "status": 200, "payment_id": "pay_a9b50315", "latency_ms": 1.1}
+{"ts": "2026-12-01T00:45:50.111+00:00", "service": "checkout", "event": "request_received", "trace_id": "40c6167d-8ec7-4cd4-8e86-c8720519b6ce", "path": "/checkout", "order_id": "recovered-9"}
+{"ts": "2026-12-01T00:45:50.111+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "40c6167d-8ec7-4cd4-8e86-c8720519b6ce", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:50.112+00:00", "service": "checkout", "event": "request_completed", "trace_id": "40c6167d-8ec7-4cd4-8e86-c8720519b6ce", "status": 200, "payment_id": "pay_9be6cca8", "latency_ms": 0.9}
+{"ts": "2026-12-01T00:45:50.122+00:00", "service": "checkout", "event": "request_received", "trace_id": "f8b04daf-3b76-4c8c-bf89-fb3e48f98028", "path": "/checkout", "order_id": "recovered-10"}
+{"ts": "2026-12-01T00:45:50.122+00:00", "service": "checkout", "event": "payment_call_started", "trace_id": "f8b04daf-3b76-4c8c-bf89-fb3e48f98028", "timeout_seconds": 2.0}
+{"ts": "2026-12-01T00:45:50.123+00:00", "service": "checkout", "event": "request_completed", "trace_id": "f8b04daf-3b76-4c8c-bf89-fb3e48f98028", "status": 200, "payment_id": "pay_72b21bbf", "latency_ms": 1.0}

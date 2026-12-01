@@ -1,0 +1,49 @@
+{"ts": "2026-12-01T00:45:38.848+00:00", "service": "payment", "event": "service_started", "port": 8001, "delay_seconds": 0.0}
+{"ts": "2026-12-01T00:45:39.684+00:00", "service": "payment", "event": "request_received", "trace_id": "3a202590-43fe-4a72-bfa8-1066c9922fde", "path": "/pay", "order_id": "ok-1", "amount": 19.99}
+{"ts": "2026-12-01T00:45:39.684+00:00", "service": "payment", "event": "request_completed", "trace_id": "3a202590-43fe-4a72-bfa8-1066c9922fde", "status": 200, "payment_id": "pay_0b976af0", "latency_ms": 0.1}
+{"ts": "2026-12-01T00:45:39.696+00:00", "service": "payment", "event": "request_received", "trace_id": "b8847410-cc26-4f9d-b8a3-cea32819ee98", "path": "/pay", "order_id": "ok-2", "amount": 19.99}
+{"ts": "2026-12-01T00:45:39.696+00:00", "service": "payment", "event": "request_completed", "trace_id": "b8847410-cc26-4f9d-b8a3-cea32819ee98", "status": 200, "payment_id": "pay_db66647e", "latency_ms": 0.1}
+{"ts": "2026-12-01T00:45:39.706+00:00", "service": "payment", "event": "request_received", "trace_id": "0c68d5e5-0b61-421c-ad7c-ef46236be894", "path": "/pay", "order_id": "ok-3", "amount": 19.99}
+{"ts": "2026-12-01T00:45:39.706+00:00", "service": "payment", "event": "request_completed", "trace_id": "0c68d5e5-0b61-421c-ad7c-ef46236be894", "status": 200, "payment_id": "pay_0e459d38", "latency_ms": 0.0}
+{"ts": "2026-12-01T00:45:39.716+00:00", "service": "payment", "event": "request_received", "trace_id": "bfc5f4ee-e720-4b87-ba98-de145081ebe6", "path": "/pay", "order_id": "ok-4", "amount": 19.99}
+{"ts": "2026-12-01T00:45:39.716+00:00", "service": "payment", "event": "request_completed", "trace_id": "bfc5f4ee-e720-4b87-ba98-de145081ebe6", "status": 200, "payment_id": "pay_dedbf9c9", "latency_ms": 0.0}
+{"ts": "2026-12-01T00:45:39.726+00:00", "service": "payment", "event": "request_received", "trace_id": "9d0b7326-b645-4a4b-ad75-7cc311fb351a", "path": "/pay", "order_id": "ok-5", "amount": 19.99}
+{"ts": "2026-12-01T00:45:39.726+00:00", "service": "payment", "event": "request_completed", "trace_id": "9d0b7326-b645-4a4b-ad75-7cc311fb351a", "status": 200, "payment_id": "pay_6e92bbe3", "latency_ms": 0.1}
+{"ts": "2026-12-01T00:45:39.758+00:00", "service": "payment", "event": "delay_changed", "delay_seconds": 3.0}
+{"ts": "2026-12-01T00:45:39.770+00:00", "service": "payment", "event": "request_received", "trace_id": "015453f8-5591-4f59-a435-19e5db4b3653", "path": "/pay", "order_id": "slow-1", "amount": 19.99}
+{"ts": "2026-12-01T00:45:39.770+00:00", "service": "payment", "event": "injected_delay", "trace_id": "015453f8-5591-4f59-a435-19e5db4b3653", "delay_seconds": 3.0}
+{"ts": "2026-12-01T00:45:41.803+00:00", "service": "payment", "event": "request_received", "trace_id": "f734cd65-4f92-4090-bcaa-67246b1cfd11", "path": "/pay", "order_id": "slow-2", "amount": 19.99}
+{"ts": "2026-12-01T00:45:41.803+00:00", "service": "payment", "event": "injected_delay", "trace_id": "f734cd65-4f92-4090-bcaa-67246b1cfd11", "delay_seconds": 3.0}
+{"ts": "2026-12-01T00:45:42.775+00:00", "service": "payment", "event": "request_completed", "trace_id": "015453f8-5591-4f59-a435-19e5db4b3653", "status": 200, "payment_id": "pay_b1c3edb7", "latency_ms": 3005.2}
+{"ts": "2026-12-01T00:45:42.776+00:00", "service": "payment", "event": "response_not_delivered", "trace_id": "015453f8-5591-4f59-a435-19e5db4b3653", "reason": "client closed connection"}
+{"ts": "2026-12-01T00:45:43.837+00:00", "service": "payment", "event": "request_received", "trace_id": "6371ca58-a261-487c-b40d-961bcedf4981", "path": "/pay", "order_id": "slow-3", "amount": 19.99}
+{"ts": "2026-12-01T00:45:43.837+00:00", "service": "payment", "event": "injected_delay", "trace_id": "6371ca58-a261-487c-b40d-961bcedf4981", "delay_seconds": 3.0}
+{"ts": "2026-12-01T00:45:44.808+00:00", "service": "payment", "event": "request_completed", "trace_id": "f734cd65-4f92-4090-bcaa-67246b1cfd11", "status": 200, "payment_id": "pay_50d5f715", "latency_ms": 3005.2}
+{"ts": "2026-12-01T00:45:45.882+00:00", "service": "payment", "event": "request_received", "trace_id": "735f0c47-3cd0-4995-bef9-bf94ed5124a5", "path": "/pay", "order_id": "slow-4", "amount": 19.99}
+{"ts": "2026-12-01T00:45:45.882+00:00", "service": "payment", "event": "injected_delay", "trace_id": "735f0c47-3cd0-4995-bef9-bf94ed5124a5", "delay_seconds": 3.0}
+{"ts": "2026-12-01T00:45:46.842+00:00", "service": "payment", "event": "request_completed", "trace_id": "6371ca58-a261-487c-b40d-961bcedf4981", "status": 200, "payment_id": "pay_c8659efc", "latency_ms": 3005.3}
+{"ts": "2026-12-01T00:45:47.908+00:00", "service": "payment", "event": "request_received", "trace_id": "24cab1b5-7a2d-4c48-b770-7d11049128c4", "path": "/pay", "order_id": "slow-5", "amount": 19.99}
+{"ts": "2026-12-01T00:45:47.909+00:00", "service": "payment", "event": "injected_delay", "trace_id": "24cab1b5-7a2d-4c48-b770-7d11049128c4", "delay_seconds": 3.0}
+{"ts": "2026-12-01T00:45:48.887+00:00", "service": "payment", "event": "request_completed", "trace_id": "735f0c47-3cd0-4995-bef9-bf94ed5124a5", "status": 200, "payment_id": "pay_0248f7dc", "latency_ms": 3005.4}
+{"ts": "2026-12-01T00:45:50.003+00:00", "service": "payment", "event": "delay_changed", "delay_seconds": 0.0}
+{"ts": "2026-12-01T00:45:50.021+00:00", "service": "payment", "event": "request_received", "trace_id": "ea70e414-687c-4888-af95-66ec8a8543de", "path": "/pay", "order_id": "recovered-1", "amount": 19.99}
+{"ts": "2026-12-01T00:45:50.021+00:00", "service": "payment", "event": "request_completed", "trace_id": "ea70e414-687c-4888-af95-66ec8a8543de", "status": 200, "payment_id": "pay_a6685cef", "latency_ms": 0.1}
+{"ts": "2026-12-01T00:45:50.035+00:00", "service": "payment", "event": "request_received", "trace_id": "d9467fd7-16a0-4aa6-a459-14a9c1f05736", "path": "/pay", "order_id": "recovered-2", "amount": 19.99}
+{"ts": "2026-12-01T00:45:50.035+00:00", "service": "payment", "event": "request_completed", "trace_id": "d9467fd7-16a0-4aa6-a459-14a9c1f05736", "status": 200, "payment_id": "pay_38fe5817", "latency_ms": 0.1}
+{"ts": "2026-12-01T00:45:50.048+00:00", "service": "payment", "event": "request_received", "trace_id": "1cccbf9f-4145-408a-994a-19b946dac601", "path": "/pay", "order_id": "recovered-3", "amount": 19.99}
+{"ts": "2026-12-01T00:45:50.048+00:00", "service": "payment", "event": "request_completed", "trace_id": "1cccbf9f-4145-408a-994a-19b946dac601", "status": 200, "payment_id": "pay_c22ce727", "latency_ms": 0.1}
+{"ts": "2026-12-01T00:45:50.060+00:00", "service": "payment", "event": "request_received", "trace_id": "9d893c2a-a3e2-408f-ba60-7ac0250dfcd7", "path": "/pay", "order_id": "recovered-4", "amount": 19.99}
+{"ts": "2026-12-01T00:45:50.060+00:00", "service": "payment", "event": "request_completed", "trace_id": "9d893c2a-a3e2-408f-ba60-7ac0250dfcd7", "status": 200, "payment_id": "pay_231ff9f1", "latency_ms": 0.0}
+{"ts": "2026-12-01T00:45:50.070+00:00", "service": "payment", "event": "request_received", "trace_id": "14664766-f013-46a7-9970-5e4f87984b91", "path": "/pay", "order_id": "recovered-5", "amount": 19.99}
+{"ts": "2026-12-01T00:45:50.070+00:00", "service": "payment", "event": "request_completed", "trace_id": "14664766-f013-46a7-9970-5e4f87984b91", "status": 200, "payment_id": "pay_5b626c30", "latency_ms": 0.0}
+{"ts": "2026-12-01T00:45:50.081+00:00", "service": "payment", "event": "request_received", "trace_id": "f855eb5d-efc6-4641-a45e-0f59072dd1d2", "path": "/pay", "order_id": "recovered-6", "amount": 19.99}
+{"ts": "2026-12-01T00:45:50.081+00:00", "service": "payment", "event": "request_completed", "trace_id": "f855eb5d-efc6-4641-a45e-0f59072dd1d2", "status": 200, "payment_id": "pay_277691eb", "latency_ms": 0.0}
+{"ts": "2026-12-01T00:45:50.092+00:00", "service": "payment", "event": "request_received", "trace_id": "2bd09513-18a1-41e2-a680-82261550c029", "path": "/pay", "order_id": "recovered-7", "amount": 19.99}
+{"ts": "2026-12-01T00:45:50.092+00:00", "service": "payment", "event": "request_completed", "trace_id": "2bd09513-18a1-41e2-a680-82261550c029", "status": 200, "payment_id": "pay_8d6d7cff", "latency_ms": 0.0}
+{"ts": "2026-12-01T00:45:50.102+00:00", "service": "payment", "event": "request_received", "trace_id": "f7684978-4edd-4332-b552-629bc108492f", "path": "/pay", "order_id": "recovered-8", "amount": 19.99}
+{"ts": "2026-12-01T00:45:50.102+00:00", "service": "payment", "event": "request_completed", "trace_id": "f7684978-4edd-4332-b552-629bc108492f", "status": 200, "payment_id": "pay_a9b50315", "latency_ms": 0.1}
+{"ts": "2026-12-01T00:45:50.112+00:00", "service": "payment", "event": "request_received", "trace_id": "40c6167d-8ec7-4cd4-8e86-c8720519b6ce", "path": "/pay", "order_id": "recovered-9", "amount": 19.99}
+{"ts": "2026-12-01T00:45:50.112+00:00", "service": "payment", "event": "request_completed", "trace_id": "40c6167d-8ec7-4cd4-8e86-c8720519b6ce", "status": 200, "payment_id": "pay_9be6cca8", "latency_ms": 0.0}
+{"ts": "2026-12-01T00:45:50.123+00:00", "service": "payment", "event": "request_received", "trace_id": "f8b04daf-3b76-4c8c-bf89-fb3e48f98028", "path": "/pay", "order_id": "recovered-10", "amount": 19.99}
+{"ts": "2026-12-01T00:45:50.123+00:00", "service": "payment", "event": "request_completed", "trace_id": "f8b04daf-3b76-4c8c-bf89-fb3e48f98028", "status": 200, "payment_id": "pay_72b21bbf", "latency_ms": 0.0}
+{"ts": "2026-12-01T00:45:50.914+00:00", "service": "payment", "event": "request_completed", "trace_id": "24cab1b5-7a2d-4c48-b770-7d11049128c4", "status": 200, "payment_id": "pay_349c5c38", "latency_ms": 3005.4}

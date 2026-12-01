@@ -1,0 +1,41 @@
+===== PHASE 1: normal traffic =====
+{"status": "success", "order_id": "ok-1", "payment_id": "pay_0b976af0", "trace_id": "3a202590-43fe-4a72-bfa8-1066c9922fde"}  http=200 time=0.026146s
+{"status": "success", "order_id": "ok-2", "payment_id": "pay_db66647e", "trace_id": "b8847410-cc26-4f9d-b8a3-cea32819ee98"}  http=200 time=0.002034s
+{"status": "success", "order_id": "ok-3", "payment_id": "pay_0e459d38", "trace_id": "0c68d5e5-0b61-421c-ad7c-ef46236be894"}  http=200 time=0.001776s
+{"status": "success", "order_id": "ok-4", "payment_id": "pay_dedbf9c9", "trace_id": "bfc5f4ee-e720-4b87-ba98-de145081ebe6"}  http=200 time=0.001949s
+{"status": "success", "order_id": "ok-5", "payment_id": "pay_6e92bbe3", "trace_id": "9d0b7326-b645-4a4b-ad75-7cc311fb351a"}  http=200 time=0.002457s
+--- checkout /metrics
+{"service": "checkout", "requests_total": 5, "requests_success": 5, "requests_failure": 0, "requests_timeout": 0, "error_rate_total": 0.0, "latency_ms_avg": 5.3, "latency_ms_p95": 23.1, "latency_ms_max": 23.1, "recent_window_size": 5, "recent_error_rate": 0.0, "recent_latency_ms_avg": 5.3, "payment_timeout_seconds": 2.0}
+--- payment /metrics
+{"service": "payment", "requests_total": 5, "requests_success": 5, "requests_failure": 0, "requests_timeout": 0, "error_rate_total": 0.0, "latency_ms_avg": 0.1, "latency_ms_p95": 0.1, "latency_ms_max": 0.1, "recent_window_size": 5, "recent_error_rate": 0.0, "recent_latency_ms_avg": 0.1, "delay_seconds": 0.0}
+
+===== PHASE 2: inject 3s payment delay (checkout timeout is 2s) =====
+{"delay_seconds": 3.0}
+{"status": "failed", "error": "payment service timed out", "trace_id": "015453f8-5591-4f59-a435-19e5db4b3653"}  http=504 time=2.003940s
+{"status": "failed", "error": "payment service timed out", "trace_id": "f734cd65-4f92-4090-bcaa-67246b1cfd11"}  http=504 time=2.005429s
+{"status": "failed", "error": "payment service timed out", "trace_id": "6371ca58-a261-487c-b40d-961bcedf4981"}  http=504 time=2.005541s
+{"status": "failed", "error": "payment service timed out", "trace_id": "735f0c47-3cd0-4995-bef9-bf94ed5124a5"}  http=504 time=2.005069s
+{"status": "failed", "error": "payment service timed out", "trace_id": "24cab1b5-7a2d-4c48-b770-7d11049128c4"}  http=504 time=2.004850s
+--- checkout /health after the timeouts
+{"status": "ok"}
+--- checkout /metrics
+{"service": "checkout", "requests_total": 10, "requests_success": 5, "requests_failure": 5, "requests_timeout": 5, "error_rate_total": 0.5, "latency_ms_avg": 1003.8, "latency_ms_p95": 2002.4, "latency_ms_max": 2002.4, "recent_window_size": 10, "recent_error_rate": 0.5, "recent_latency_ms_avg": 1003.8, "payment_timeout_seconds": 2.0}
+--- payment /metrics
+{"service": "payment", "requests_total": 9, "requests_success": 9, "requests_failure": 0, "requests_timeout": 0, "error_rate_total": 0.0, "latency_ms_avg": 1335.7, "latency_ms_p95": 3005.4, "latency_ms_max": 3005.4, "recent_window_size": 9, "recent_error_rate": 0.0, "recent_latency_ms_avg": 1335.7, "delay_seconds": 3.0}
+
+===== PHASE 3: remove the delay =====
+{"delay_seconds": 0.0}
+{"status": "success", "order_id": "recovered-1", "payment_id": "pay_a6685cef", "trace_id": "ea70e414-687c-4888-af95-66ec8a8543de"}  http=200 time=0.003187s
+{"status": "success", "order_id": "recovered-2", "payment_id": "pay_38fe5817", "trace_id": "d9467fd7-16a0-4aa6-a459-14a9c1f05736"}  http=200 time=0.003221s
+{"status": "success", "order_id": "recovered-3", "payment_id": "pay_c22ce727", "trace_id": "1cccbf9f-4145-408a-994a-19b946dac601"}  http=200 time=0.002944s
+{"status": "success", "order_id": "recovered-4", "payment_id": "pay_231ff9f1", "trace_id": "9d893c2a-a3e2-408f-ba60-7ac0250dfcd7"}  http=200 time=0.002634s
+{"status": "success", "order_id": "recovered-5", "payment_id": "pay_5b626c30", "trace_id": "14664766-f013-46a7-9970-5e4f87984b91"}  http=200 time=0.002165s
+{"status": "success", "order_id": "recovered-6", "payment_id": "pay_277691eb", "trace_id": "f855eb5d-efc6-4641-a45e-0f59072dd1d2"}  http=200 time=0.002782s
+{"status": "success", "order_id": "recovered-7", "payment_id": "pay_8d6d7cff", "trace_id": "2bd09513-18a1-41e2-a680-82261550c029"}  http=200 time=0.002437s
+{"status": "success", "order_id": "recovered-8", "payment_id": "pay_a9b50315", "trace_id": "f7684978-4edd-4332-b552-629bc108492f"}  http=200 time=0.002503s
+{"status": "success", "order_id": "recovered-9", "payment_id": "pay_9be6cca8", "trace_id": "40c6167d-8ec7-4cd4-8e86-c8720519b6ce"}  http=200 time=0.002157s
+{"status": "success", "order_id": "recovered-10", "payment_id": "pay_72b21bbf", "trace_id": "f8b04daf-3b76-4c8c-bf89-fb3e48f98028"}  http=200 time=0.002482s
+--- checkout /metrics
+{"service": "checkout", "requests_total": 20, "requests_success": 15, "requests_failure": 5, "requests_timeout": 5, "error_rate_total": 0.25, "latency_ms_avg": 502.4, "latency_ms_p95": 2002.3, "latency_ms_max": 2002.4, "recent_window_size": 10, "recent_error_rate": 0.0, "recent_latency_ms_avg": 1.1, "payment_timeout_seconds": 2.0}
+--- payment /metrics
+{"service": "payment", "requests_total": 19, "requests_success": 19, "requests_failure": 0, "requests_timeout": 0, "error_rate_total": 0.0, "latency_ms_avg": 632.7, "latency_ms_p95": 3005.3, "latency_ms_max": 3005.4, "recent_window_size": 10, "recent_error_rate": 0.0, "recent_latency_ms_avg": 0.0, "delay_seconds": 0.0}
